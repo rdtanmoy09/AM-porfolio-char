@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════
+       SEO META TAGS
+  ═══════════════════════════════════════════ -->
+  <title>Alex Mercer — Full-Stack Web Developer</title>
+  <meta name="description" content="Alex Mercer is a Full-Stack Web Developer specializing in React, Next.js, TypeScript, and Tailwind CSS. Building fast, beautiful, and accessible web experiences." />
+  <meta name="keywords" content="web developer, React, Next.js, TypeScript, Tailwind CSS, frontend developer, full-stack, JavaScript, HTML, CSS" />
+  <meta name="author" content="Alex Mercer" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://alexmercer.dev" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexmercer.dev" />
+  <meta property="og:title" content="Alex Mercer — Full-Stack Web Developer" />
+  <meta property="og:description" content="Building fast, beautiful, and accessible web experiences with React, Next.js & TypeScript." />
+  <meta property="og:image" content="https://alexmercer.dev/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@alexmercer_dev" />
+  <meta name="twitter:title" content="Alex Mercer — Full-Stack Web Developer" />
+  <meta name="twitter:description" content="Building fast, beautiful, and accessible web experiences." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Mercer",
+    "jobTitle": "Full-Stack Web Developer",
+    "url": "https://alexmercer.dev",
+    "sameAs": [
+      "https://github.com/alexmercer",
+      "https://linkedin.com/in/alexmercer",
+      "https://twitter.com/alexmercer_dev"
+    ],
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       CSS CUSTOM PROPERTIES (Design Tokens)
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary:    #050505;
+      --bg-secondary:  #0d0d0d;
+      --bg-card:       #111111;
+      --bg-elevated:   #161616;
+      --accent-green:  #00FF94;
+      --accent-blue:   #00C3FF;
+      --accent-red:    #FF6B6B;
+      --accent-yellow: #FFD93D;
+      --text-primary:  #F0F0F0;
+      --text-muted:    #555555;
+      --text-dim:      #333333;
+      --border:        #1E1E1E;
+      --border-glow:   rgba(0,255,148,0.25);
+      --font-mono:     'JetBrains Mono', monospace;
+      --font-display:  'Syne', sans-serif;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,255,148,0.2); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,255,148,0.4); }
+
+    button { cursor: pointer; font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══════════════════════════════════════════
+       KEYFRAME ANIMATIONS
+    ═══════════════════════════════════════════ */
+
+    /* Cursor blink */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Preloader SVG stroke draw */
+    @keyframes strokeDraw {
+      from { stroke-dashoffset: 400; opacity: 0; }
+      to   { stroke-dashoffset: 0;   opacity: 1; }
+    }
+
+    /* Preloader pulse glow */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px var(--accent-green)); }
+      50%       { filter: drop-shadow(0 0 24px var(--accent-green)); }
+    }
+
+    /* Fade up stagger (used on section entry) */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fade in */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Grid pulse */
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 0.8; }
+    }
+
+    /* Glitch clip top */
+    @keyframes glitchTop {
+      0%   { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%); transform: translateX(-3px); }
+      25%  { clip-path: polygon(0 10%, 100% 10%, 100% 40%, 0 40%); transform: translateX(3px); }
+      50%  { clip-path: polygon(0 5%, 100% 5%, 100% 25%, 0 25%); transform: translateX(-2px); }
+      75%  { clip-path: polygon(0 15%, 100% 15%, 100% 35%, 0 35%); transform: translateX(2px); }
+      100% { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%); transform: translateX(0); }
+    }
+
+    /* Glitch clip bottom */
+    @keyframes glitchBot {
+      0%   { clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); transform: translateX(3px); }
+      25%  { clip-path: polygon(0 70%, 100% 70%, 100% 90%, 0 90%); transform: translateX(-3px); }
+      50%  { clip-path: polygon(0 65%, 100% 65%, 100% 85%, 0 85%); transform: translateX(2px); }
+      75%  { clip-path: polygon(0 55%, 100% 55%, 100% 80%, 0 80%); transform: translateX(-2px); }
+      100% { clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%); transform: translateX(0); }
+    }
+
+    /* Skill bar fill */
+    @keyframes fillBar {
+      from { width: 0%; }
+    }
+
+    /* Float */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* Scan line sweep */
+    @keyframes scanline {
+      0%   { top: -4px; }
+      100% { top: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════
+       GRID BACKGROUND
+    ═══════════════════════════════════════════ */
+    #grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,255,148,0.10) 1px, transparent 1px);
+      background-size: 32px 32px;
+      animation: gridPulse 6s ease-in-out infinite;
+    }
+
+    /* ═══════════════════════════════════════════
+       PRELOADER
+    ═══════════════════════════════════════════ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease;
+      overflow: hidden;
+    }
+
+    #preloader .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,148,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,148,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Scanline on preloader */
+    #preloader::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(transparent, rgba(0,255,148,0.08), transparent);
+      animation: scanline 3s linear infinite;
+    }
+
+    #preloader .logo-wrap {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 36px;
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    #preloader .logo-wrap svg text {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: strokeDraw 1.4s cubic-bezier(0.4,0,0.2,1) 0.2s forwards;
+    }
+
+    #preloader .phase-text {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      letter-spacing: 0.18em;
+      min-height: 20px;
+      margin-bottom: 28px;
+    }
+
+    #preloader .bar-wrap {
+      position: relative;
+      z-index: 1;
+      width: 260px;
+      height: 2px;
+      background: #1a1a1a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #preloader .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+      box-shadow: 0 0 14px var(--accent-green);
+      border-radius: 2px;
+      transition: width 0.04s linear;
+    }
+
+    #preloader .pct {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(5,5,5,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent-green);
+      background: none;
+      border: none;
+      position: relative;
+      letter-spacing: -0.01em;
+      padding: 4px 2px;
+    }
+
+    .nav-logo:hover .glitch-clone-1,
+    .nav-logo:hover .glitch-clone-2 { display: block; }
+
+    .glitch-clone-1, .glitch-clone-2 {
+      display: none;
+      position: absolute;
+      top: 4px; left: 2px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .glitch-clone-1 {
+      color: var(--accent-blue);
+      animation: glitchTop 0.4s steps(1) infinite;
+    }
+
+    .glitch-clone-2 {
+      color: var(--accent-red);
+      animation: glitchBot 0.4s steps(1) infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      padding: 8px 14px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-link:hover { color: #aaa; }
+
+    .nav-link.active {
+      color: var(--accent-green);
+      border-bottom-color: var(--accent-green);
+    }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════ */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 100px 32px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      scroll-margin-top: 64px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-green);
+      letter-spacing: 0.2em;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.5vw, 64px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 56px;
+    }
+
+    /* ═══════════════════════════════════════════
+       HOME — HERO
+    ═══════════════════════════════════════════ */
+    #home {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+      letter-spacing: 0.15em;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.3s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 9vw, 104px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+
+    .hero-name .line-1 { color: var(--text-primary); display: block; }
+
+    .hero-name .line-2 {
+      color: var(--accent-green);
+      display: block;
+      position: relative;
+    }
+
+    .hero-tagline-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.7s forwards;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 2.2vw, 20px);
+      color: #888;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--accent-green);
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 500px;
+      line-height: 1.85;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.9s forwards;
+    }
+
+    .hero-desc span { color: rgba(0,255,148,0.55); }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 72px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 1.1s forwards;
+    }
+
+    .btn-primary {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px rgba(0,255,148,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0,255,148,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-green);
+      border: 1px solid rgba(0,255,148,0.3);
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-green);
+      background: rgba(0,255,148,0.07);
+    }
+
+    .terminal-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1.3s forwards;
+    }
+
+    /* ═══════════════════════════════════════════
+       TERMINAL
+    ═══════════════════════════════════════════ */
+    .terminal-wrap {
+      opacity: 0;
+      animation: fadeUp 0.7s ease 1.4s forwards;
+    }
+
+    .terminal {
+      background: #080808;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 560px;
+      transition: box-shadow 0.3s ease;
+      font-family: var(--font-mono);
+    }
+
+    .terminal.focused {
+      box-shadow: 0 0 0 1px rgba(0,255,148,0.2), 0 0 40px rgba(0,255,148,0.07);
+    }
+
+    .terminal-bar {
+      background: #111;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-red   { background: #FF5F57; }
+    .dot-yellow{ background: #FFBD2E; }
+    .dot-green { background: #28C840; }
+
+    .terminal-title {
+      color: #2a2a2a;
+      font-size: 11px;
+      margin-left: 8px;
+    }
+
+    .terminal-output {
+      padding: 16px;
+      min-height: 200px;
+      max-height: 260px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.75;
+      cursor: text;
+    }
+
+    .terminal-output::-webkit-scrollbar { width: 3px; }
+    .terminal-output::-webkit-scrollbar-thumb { background: #222; }
+
+    .t-line-output { color: #909090; white-space: pre-wrap; margin-bottom: 6px; }
+    .t-line-input  { color: var(--accent-blue); margin-bottom: 6px; }
+
+    .terminal-input-row {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t-prompt { color: var(--accent-green); font-size: 12px; }
+
+    .terminal-input-row input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex: 1;
+      caret-color: var(--accent-green);
+    }
+
+    .t-cursor {
+      width: 8px; height: 14px;
+      background: var(--accent-green);
+      display: inline-block;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 80px;
+    }
+
+    .about-bio p {
+      color: #888;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .about-bio p strong { color: var(--text-primary); }
+    .about-bio p .hl-green { color: var(--accent-green); }
+    .about-bio p .hl-blue  { color: var(--accent-blue); }
+
+    .about-stats {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      align-self: start;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #111;
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: var(--text-muted); font-size: 13px; }
+    .stat-val   { color: var(--accent-green); font-weight: 700; font-size: 20px; font-family: var(--font-display); }
+
+    /* Timeline */
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 40px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 100px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--accent-green), var(--accent-blue), transparent);
+      opacity: 0.25;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tl-item.revealed {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tl-year {
+      position: absolute;
+      left: -100px;
+      top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-green);
+      letter-spacing: 0.08em;
+      width: 52px;
+      text-align: right;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 6px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 12px var(--accent-green);
+    }
+
+    .tl-heading {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc { color: var(--text-muted); font-size: 13px; line-height: 1.75; }
+
+    /* ═══════════════════════════════════════════
+       SKILLS
+    ═══════════════════════════════════════════ */
+    .skills-bars { max-width: 640px; margin-bottom: 72px; }
+
+    .skill-row { margin-bottom: 22px; }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-green);
+    }
+
+    .skill-track {
+      height: 3px;
+      background: #1a1a1a;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+      box-shadow: 0 0 10px rgba(0,255,148,0.5);
+      border-radius: 2px;
+      transition: width 1s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Tech stack grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .tech-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 16px;
+      text-align: center;
+      transition: all 0.25s ease;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .tech-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tech-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .tech-icon { font-size: 28px; margin-bottom: 10px; }
+
+    .tech-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+
+    /* ═══════════════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════════════ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      cursor: default;
+    }
+
+    .project-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:hover { transform: translateY(-5px); }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      padding: 3px 9px;
+      border-radius: 3px;
+    }
+
+    .project-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.75;
+      margin-bottom: 18px;
+      max-height: 50px;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .project-card:hover .project-desc { max-height: 200px; }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      border: 1px solid #222;
+      padding: 3px 10px;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover .tag-pill {
+      color: #777;
+      border-color: #333;
+    }
+
+    .project-footer {
+      padding-top: 16px;
+      border-top: 1px solid #111;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.85;
+      margin-bottom: 56px;
+      max-width: 440px;
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 22px; }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: system-ui, sans-serif;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      display: block;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: #2a2a2a; }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(0,255,148,0.3);
+      box-shadow: 0 0 0 3px rgba(0,255,148,0.04);
+    }
+
+    .form-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+    .form-submit {
+      background: var(--accent-green);
+      color: var(--bg-primary);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 20px rgba(0,255,148,0.25);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0,255,148,0.45);
+    }
+
+    .form-submit:disabled {
+      background: #1a1a1a;
+      color: #444;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .success-box {
+      background: rgba(0,255,148,0.05);
+      border: 1px solid rgba(0,255,148,0.25);
+      border-radius: 8px;
+      padding: 48px 32px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-box.show { display: block; }
+
+    .success-check {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--accent-green);
+      margin-bottom: 10px;
+    }
+
+    .success-sub { color: var(--text-muted); font-size: 14px; }
+
+    /* Social links */
+    .social-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #0e0e0e;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover .s-name { color: var(--text-primary); }
+    .social-link:hover .s-handle { color: var(--accent-green); }
+    .social-link:hover .s-icon { color: var(--accent-green); }
+    .social-link:hover .s-arrow { color: var(--accent-green); }
+
+    .s-icon { font-size: 18px; color: var(--text-dim); width: 24px; text-align: center; transition: color 0.2s; }
+    .s-info  { flex: 1; }
+    .s-name  { color: #888; font-size: 13px; transition: color 0.2s; }
+    .s-handle{ font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); transition: color 0.2s; margin-top: 2px; }
+    .s-arrow { color: #1a1a1a; transition: color 0.2s; font-size: 14px; }
+
+    .availability-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 28px;
+    }
+
+    .avail-cmd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-green);
+      margin-bottom: 12px;
+    }
+
+    .avail-status {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .avail-detail {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid #0e0e0e;
+      padding: 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover { color: var(--accent-green); }
+
+    .footer-built {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #1e1e1e;
+    }
+
+    /* ═══════════════════════════════════════════
+       REVEAL UTILITY — for JS-driven reveals
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.left  { transform: translateX(-24px); }
+    .reveal.right { transform: translateX(24px); }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .section { padding: 90px 20px 60px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      #navbar { padding: 0 20px; }
+      footer { padding: 32px 20px; }
+      .footer-links { display: none; }
+      .timeline { padding-left: 80px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       GRID BACKGROUND
+  ═══════════════════════════════════════════ -->
+  <div id="grid-bg" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       PRELOADER
+  ═══════════════════════════════════════════ -->
+  <div id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <div class="logo-wrap">
+      <svg width="120" height="88" viewBox="0 0 120 88" aria-hidden="true">
+        <defs>
+          <filter id="glow-filter">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <text x="60" y="78" text-anchor="middle"
+          fill="none" stroke="#00FF94" stroke-width="1.5"
+          font-size="72" font-weight="900"
+          font-family="Syne, sans-serif"
+          stroke-dasharray="400" stroke-dashoffset="400"
+          filter="url(#glow-filter)"
+          style="animation: strokeDraw 1.4s cubic-bezier(0.4,0,0.2,1) 0.2s forwards; font-family:'Syne',sans-serif;">AM</text>
+      </svg>
+    </div>
+
+    <div class="phase-text" id="preloader-phase">Initializing system...</div>
+
+    <div class="bar-wrap">
+      <div class="bar-fill" id="preloader-bar"></div>
+    </div>
+    <div class="pct" id="preloader-pct">0%</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <button class="nav-logo" onclick="scrollToSection('home')" aria-label="Go to home">
+      AM
+      <span class="glitch-clone-1" aria-hidden="true">AM</span>
+      <span class="glitch-clone-2" aria-hidden="true">AM</span>
+    </button>
+
+    <div class="nav-links" role="list">
+      <button class="nav-link active" data-section="home"     onclick="scrollToSection('home')"     role="listitem">home</button>
+      <button class="nav-link"        data-section="about"    onclick="scrollToSection('about')"    role="listitem">about</button>
+      <button class="nav-link"        data-section="skills"   onclick="scrollToSection('skills')"   role="listitem">skills</button>
+      <button class="nav-link"        data-section="projects" onclick="scrollToSection('projects')" role="listitem">projects</button>
+      <button class="nav-link"        data-section="contact"  onclick="scrollToSection('contact')"  role="listitem">contact</button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ── HOME ─────────────────────────────── -->
+    <section class="section" id="home" aria-label="Home">
+
+      <p class="hero-eyebrow">Hi, I'm</p>
+
+      <h1 class="hero-name">
+        <span class="line-1">Alex</span>
+        <span class="line-2" id="glitch-mercer">Mercer</span>
+      </h1>
+
+      <div class="hero-tagline-wrap">
+        <span class="hero-tagline" id="hero-tagline"></span>
+        <span class="cursor-blink" id="hero-cursor" aria-hidden="true"></span>
+      </div>
+
+      <p class="hero-desc">
+        I craft fast, accessible, and beautifully designed web experiences.
+        From pixel-perfect UIs to production-ready full-stack apps —
+        I turn <span>ideas into interfaces</span>.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="scrollToSection('projects')">View My Work →</button>
+        <button class="btn-secondary" onclick="scrollToSection('contact')">Let's Talk</button>
+      </div>
+
+      <p class="terminal-hint">// interactive terminal — type a command</p>
+
+      <div class="terminal-wrap">
+        <div class="terminal" id="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-red"    aria-hidden="true"></span>
+            <span class="dot dot-yellow" aria-hidden="true"></span>
+            <span class="dot dot-green"  aria-hidden="true"></span>
+            <span class="terminal-title">alex@mercer: ~</span>
+          </div>
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+          <div class="terminal-input-row">
+            <span class="t-prompt" aria-hidden="true">$</span>
+            <input type="text" id="terminal-input" aria-label="Terminal command input" autocomplete="off" spellcheck="false" placeholder="type a command..." />
+            <span class="t-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── ABOUT ─────────────────────────────── -->
+    <section class="section" id="about" aria-label="About Alex Mercer">
+
+      <p class="section-label">// 01 — ABOUT</p>
+      <h2 class="section-title">
+        The developer<br>
+        <span style="color:var(--accent-green)">behind the code.</span>
+      </h2>
+
+      <div class="about-grid">
+        <!-- Bio -->
+        <div class="about-bio reveal" id="about-bio">
+          <p>I'm <strong>Alex Mercer</strong>, a full-stack web developer based in San Francisco, CA. I've been building for the web since 2019, and every project still gives me the same rush as my first "Hello World."</p>
+          <p>My obsession? The intersection of <span class="hl-green">performance</span> and <span class="hl-blue">aesthetics</span>. I believe a great web experience should be fast, accessible, and beautiful — not three separate goals, but one unified standard.</p>
+          <p>When I'm not pushing commits, I'm at a coffee shop with lo-fi beats in my ears, contributing to open source, or mentoring junior developers at local meetups.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="about-stats reveal right" id="about-stats" style="transition-delay:0.15s">
+          <div class="stat-row">
+            <span class="stat-label">Years of experience</span>
+            <span class="stat-val">5+</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Projects shipped</span>
+            <span class="stat-val">40+</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Open source contributions</span>
+            <span class="stat-val">180+</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Cups of coffee (approx.)</span>
+            <span class="stat-val">∞</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <h3 class="timeline-title">The Journey</h3>
+      <div class="timeline" id="timeline" aria-label="Career timeline">
+        <!-- JS will render timeline items here -->
+      </div>
+
+    </section>
+
+    <!-- ── SKILLS ─────────────────────────────── -->
+    <section class="section" id="skills" aria-label="Skills and tech stack">
+
+      <p class="section-label">// 02 — SKILLS</p>
+      <h2 class="section-title">
+        What I<br>
+        <span style="color:var(--accent-blue)">bring to the table.</span>
+      </h2>
+
+      <div class="skills-bars reveal" id="skills-bars">
+        <!-- JS renders skill bars -->
+      </div>
+
+      <h3 class="timeline-title reveal" id="tech-title">Tech Stack</h3>
+      <div class="tech-grid" id="tech-grid">
+        <!-- JS renders tech cards -->
+      </div>
+
+    </section>
+
+    <!-- ── PROJECTS ─────────────────────────────── -->
+    <section class="section" id="projects" aria-label="Projects">
+
+      <p class="section-label">// 03 — PROJECTS</p>
+      <h2 class="section-title">
+        Things I've<br>
+        <span style="color:var(--accent-red)">built and shipped.</span>
+      </h2>
+      <p class="section-label" style="margin-top:-36px; margin-bottom:52px; color:var(--text-dim)">// hover cards to reveal details</p>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- JS renders project cards -->
+      </div>
+
+    </section>
+
+    <!-- ── CONTACT ─────────────────────────────── -->
+    <section class="section" id="contact" aria-label="Contact">
+
+      <p class="section-label">// 04 — CONTACT</p>
+      <h2 class="section-title">
+        Let's build<br>
+        <span style="color:var(--accent-green)">something great.</span>
+      </h2>
+
+      <p class="contact-desc">
+        I'm currently open to freelance work and full-time opportunities.
+        If you have a project in mind, let's talk.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Form side -->
+        <div class="reveal" id="form-col">
+          <div id="contact-form-wrap">
+            <div class="form-group">
+              <label class="form-label" for="f-name">NAME</label>
+              <input class="form-input" type="text" id="f-name" placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-email">EMAIL</label>
+              <input class="form-input" type="email" id="f-email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-message">MESSAGE</label>
+              <textarea class="form-textarea" id="f-message" placeholder="Tell me about your project..." rows="5"></textarea>
+            </div>
+            <button class="form-submit" id="form-btn" onclick="handleFormSubmit()">Send Message →</button>
+          </div>
+          <div class="success-box" id="success-box">
+            <div class="success-check">✓</div>
+            <div class="success-title">Message Sent!</div>
+            <div class="success-sub">I'll get back to you within 24 hours.</div>
+          </div>
+        </div>
+
+        <!-- Social side -->
+        <div class="reveal right" id="social-col" style="transition-delay:0.15s">
+          <p class="social-hint">// find me here</p>
+
+          <div class="social-link" role="link" tabindex="0">
+            <span class="s-icon">⌥</span>
+            <div class="s-info">
+              <div class="s-name">GitHub</div>
+              <div class="s-handle">@alexmercer</div>
+            </div>
+            <span class="s-arrow">→</span>
+          </div>
+
+          <div class="social-link" role="link" tabindex="0">
+            <span class="s-icon">◈</span>
+            <div class="s-info">
+              <div class="s-name">LinkedIn</div>
+              <div class="s-handle">in/alexmercer</div>
+            </div>
+            <span class="s-arrow">→</span>
+          </div>
+
+          <div class="social-link" role="link" tabindex="0">
+            <span class="s-icon">◆</span>
+            <div class="s-info">
+              <div class="s-name">Twitter</div>
+              <div class="s-handle">@alexmercer_dev</div>
+            </div>
+            <span class="s-arrow">→</span>
+          </div>
+
+          <div class="social-link" role="link" tabindex="0">
+            <span class="s-icon">◉</span>
+            <div class="s-info">
+              <div class="s-name">Email</div>
+              <div class="s-handle">alex@mercer.dev</div>
+            </div>
+            <span class="s-arrow">→</span>
+          </div>
+
+          <div class="availability-box">
+            <div class="avail-cmd">$ availability --status</div>
+            <div class="avail-status">🟢 Currently Available</div>
+            <div class="avail-detail">Open to: Freelance projects, Full-time roles, Remote-first teams</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">AM</div>
+        <div class="footer-copy">© <span id="footer-year"></span> Alex Mercer. Built with HTML, CSS &amp; JS.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <button class="footer-link" onclick="scrollToSection('home')">home</button>
+        <button class="footer-link" onclick="scrollToSection('about')">about</button>
+        <button class="footer-link" onclick="scrollToSection('skills')">skills</button>
+        <button class="footer-link" onclick="scrollToSection('projects')">projects</button>
+        <button class="footer-link" onclick="scrollToSection('contact')">contact</button>
+      </nav>
+      <span class="footer-built">&lt;/built with passion&gt;</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ─────────────────────────────────────────
+       DATA
+    ───────────────────────────────────────── */
+
+    const SKILLS_DATA = [
+      { name: 'HTML & CSS',          level: 96 },
+      { name: 'JavaScript (ES2024)', level: 91 },
+      { name: 'TypeScript',          level: 84 },
+      { name: 'React',               level: 89 },
+      { name: 'Next.js',             level: 82 },
+      { name: 'Tailwind CSS',        level: 94 },
+      { name: 'Responsive Design',   level: 97 },
+      { name: 'SEO & Performance',   level: 78 },
+    ];
+
+    const TECH_DATA = [
+      { name: 'HTML5',      icon: '🌐', color: '#E34F26' },
+      { name: 'CSS3',       icon: '🎨', color: '#1572B6' },
+      { name: 'JavaScript', icon: '⚡', color: '#F7DF1E' },
+      { name: 'TypeScript', icon: '🔷', color: '#3178C6' },
+      { name: 'React',      icon: '⚛️', color: '#61DAFB' },
+      { name: 'Next.js',    icon: '▲',  color: '#FFFFFF' },
+      { name: 'Tailwind',   icon: '💨', color: '#06B6D4' },
+      { name: 'Git',        icon: '🌿', color: '#F05032' },
+    ];
+
+    const PROJECTS_DATA = [
+      {
+        title: 'NovaDash',
+        tag: 'SaaS Dashboard',
+        desc: 'A real-time analytics dashboard built with Next.js 15 and TypeScript. Features live data streaming, dark/light modes, and role-based authentication.',
+        tech: ['Next.js', 'TypeScript', 'Tailwind', 'Recharts'],
+        color: '#00FF94',
+        year: '2024',
+        lines: '12,400',
+      },
+      {
+        title: 'PixelForge',
+        tag: 'Design Tool',
+        desc: 'Browser-based pixel art editor using Canvas API and React. Supports layers, undo/redo, export to PNG/SVG, and real-time collaboration via WebSockets.',
+        tech: ['React', 'Canvas API', 'WebSockets', 'Zustand'],
+        color: '#00C3FF',
+        year: '2024',
+        lines: '8,700',
+      },
+      {
+        title: 'ShiftCMS',
+        tag: 'Content Platform',
+        desc: 'A headless CMS with a Next.js frontend. Markdown + MDX support, ISR caching, and a custom rich-text editor built from scratch.',
+        tech: ['Next.js', 'MDX', 'PostgreSQL', 'Prisma'],
+        color: '#FF6B6B',
+        year: '2023',
+        lines: '19,200',
+      },
+      {
+        title: 'EchoUI',
+        tag: 'Component Library',
+        desc: 'An open-source React component library with 40+ accessible components. Tree-shakeable, fully typed, with Storybook documentation.',
+        tech: ['React', 'TypeScript', 'Storybook', 'Vitest'],
+        color: '#FFD93D',
+        year: '2023',
+        lines: '6,100',
+      },
+    ];
+
+    const TIMELINE_DATA = [
+      { year: '2019', title: 'First Line of Code',    desc: 'Wrote "Hello World" in HTML and was instantly hooked. Spent the next 6 months obsessing over CSS.' },
+      { year: '2020', title: 'JavaScript Awakening',  desc: 'Dived deep into vanilla JS. Built my first interactive projects — a weather app, a quiz game, a to-do list.' },
+      { year: '2021', title: 'React & the Ecosystem', desc: 'Discovered React and never looked back. Learned state management, hooks, and the component model.' },
+      { year: '2022', title: 'Going Full-Stack',      desc: 'Added Next.js, databases, and APIs to my toolkit. Launched my first production SaaS product.' },
+      { year: '2023', title: 'TypeScript Convert',    desc: 'Adopted TypeScript across all projects. Open-sourced EchoUI, my first component library.' },
+      { year: '2024', title: 'Senior Developer',      desc: 'Leading frontend architecture at scale. Mentoring junior devs and speaking at local meetups.' },
+    ];
+
+    /* ─────────────────────────────────────────
+       TERMINAL COMMANDS
+       Each key is a command name.
+       Each value is a function that returns
+       a string (output) or null (for "clear").
+    ───────────────────────────────────────── */
+    const TERMINAL_COMMANDS = {
+      help: () =>
+`Available commands:
+  help       — Show this menu
+  about      — Who is Alex?
+  skills     — Tech stack
+  projects   — Featured work
+  contact    — Get in touch
+  whoami     — Personality dump
+  github     — GitHub profile
+  clear      — Clear terminal`,
+
+      about: () =>
+`> Alex Mercer // Full-Stack Web Developer
+> Location: San Francisco, CA
+> Experience: 5+ years
+> Specialty: React · Next.js · TypeScript · Tailwind
+> Status: [OPEN TO WORK]
+> Bio: I turn caffeine and ideas into fast, beautiful web apps.`,
+
+      skills: () =>
+`> Tech Stack:
+  ▸ HTML/CSS    ████████████ 96%
+  ▸ JavaScript  ███████████░ 91%
+  ▸ TypeScript  ██████████░░ 84%
+  ▸ React       ███████████░ 89%
+  ▸ Next.js     ██████████░░ 82%
+  ▸ Tailwind    ████████████ 94%`,
+
+      projects: () =>
+`> Featured Projects:
+  [1] NovaDash     — SaaS analytics dashboard
+  [2] PixelForge   — Browser pixel art editor
+  [3] ShiftCMS     — Headless CMS platform
+  [4] EchoUI       — React component library
+  → Scroll to /projects for full details`,
+
+      contact: () =>
+`> Contact Info:
+  Email:    alex@mercer.dev
+  GitHub:   github.com/alexmercer
+  LinkedIn: linkedin.com/in/alexmercer
+  Twitter:  @alexmercer_dev`,
+
+      whoami: () =>
+`> Alex Mercer
+  Runs on: Coffee ☕ + lo-fi beats 🎵
+  Debug method: console.log() everything
+  Tabs vs Spaces: Tabs (fight me)
+  Favorite CSS property: grid-template-areas
+  Current obsession: React Server Components
+  Life philosophy: Ship it, then perfect it.`,
+
+      github: () =>
+`> github.com/alexmercer
+  (This is a portfolio demo — not a live link!)`,
+
+      clear: () => null,
+    };
+
+    /* ─────────────────────────────────────────
+       PRELOADER
+       Uses requestAnimationFrame (rAF) for
+       buttery-smooth progress bar animation.
+       startTime — captured on first rAF call.
+       DURATION  — total animation time in ms.
+       phaseTexts — array of status messages,
+         indexed by progress thresholds.
+    ───────────────────────────────────────── */
+    (function initPreloader() {
+      const DURATION  = 2300;
+      const bar       = document.getElementById('preloader-bar');
+      const pct       = document.getElementById('preloader-pct');
+      const phaseEl   = document.getElementById('preloader-phase');
+      const preloader = document.getElementById('preloader');
+
+      const phaseTexts = [
+        'Initializing system...',
+        'Loading portfolio...',
+        'Mounting components...',
+        'Ready.',
+      ];
+
+      let startTime = null;
+
+      function getPhase(progress) {
+        if (progress >= 90) return 3;
+        if (progress >= 65) return 2;
+        if (progress >= 30) return 1;
+        return 0;
+      }
+
+      function animateLoader(timestamp) {
+        if (!startTime) startTime = timestamp;
+
+        const elapsed  = timestamp - startTime;
+        const progress = Math.min(100, Math.round((elapsed / DURATION) * 100));
+
+        bar.style.width = progress + '%';
+        pct.textContent = progress + '%';
+        phaseEl.textContent = phaseTexts[getPhase(progress)];
+
+        if (progress < 100) {
+          requestAnimationFrame(animateLoader);
+        } else {
+          // Fade out preloader, then hide it
+          setTimeout(() => {
+            preloader.style.opacity = '0';
+            preloader.style.pointerEvents = 'none';
+            setTimeout(() => {
+              preloader.style.display = 'none';
+              // Kick off hero typewriter after preloader gone
+              startHeroTypewriter();
+            }, 700);
+          }, 350);
+        }
+      }
+
+      requestAnimationFrame(animateLoader);
+    })();
+
+    /* ─────────────────────────────────────────
+       TYPEWRITER (Hero)
+       typewriterText — the full string to type.
+       charIndex      — current character position.
+       timerID        — the setInterval handle,
+         stored so it can be cancelled if needed.
+       hideCursor() — hides the blinking cursor
+         once typing is complete.
+    ───────────────────────────────────────── */
+    function startHeroTypewriter() {
+      const typewriterText = 'Full-Stack Web Developer';
+      const el     = document.getElementById('hero-tagline');
+      const cursor = document.getElementById('hero-cursor');
+      let charIndex = 0;
+
+      const timerID = setInterval(() => {
+        charIndex++;
+        el.textContent = typewriterText.slice(0, charIndex);
+
+        if (charIndex >= typewriterText.length) {
+          clearInterval(timerID);
+          // Keep cursor visible but stop blinking after a pause
+          setTimeout(() => {
+            cursor.style.display = 'none';
+          }, 2000);
+        }
+      }, 55);
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL HELPER
+       scrollToSection(id) — finds a section by
+       its id and scrolls to it with smooth
+       behavior. Used by nav buttons and CTAs.
+    ───────────────────────────────────────── */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ─────────────────────────────────────────
+       NAVBAR — scroll state + scrollspy
+       scrollspy uses IntersectionObserver:
+         one observer per section.
+         When a section hits 30% visible,
+         setActiveNav(id) is called.
+       scrolled class — triggers blur + border
+         on navbar when user scrolls past 40px.
+    ───────────────────────────────────────── */
+    (function initNavbar() {
+      const navbar = document.getElementById('navbar');
+
+      // Scroll state (blur effect)
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      // Scrollspy
+      const sectionIDs = ['home', 'about', 'skills', 'projects', 'contact'];
+
+      function setActiveNav(id) {
+        document.querySelectorAll('.nav-link').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.section === id);
+        });
+      }
+
+      sectionIDs.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        const obs = new IntersectionObserver(
+          ([entry]) => { if (entry.isIntersecting) setActiveNav(id); },
+          { threshold: 0.3, rootMargin: '-64px 0px 0px 0px' }
+        );
+        obs.observe(el);
+      });
+    })();
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL (generic .reveal elements)
+       Finds all elements with class "reveal".
+       Creates one IntersectionObserver.
+       When element is 15% visible, adds
+       class "visible" which triggers the
+       CSS transition (opacity + transform).
+       observer.unobserve() stops watching
+       after first reveal (one-time trigger).
+    ───────────────────────────────────────── */
+    (function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal');
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach(el => obs.observe(el));
+    })();
+
+    /* ─────────────────────────────────────────
+       TERMINAL
+       terminalLines — array of { type, text }
+         type: 'output' | 'input'
+       renderLines() — rebuilds the output div
+         innerHTML from terminalLines array.
+       handleCommand(cmd) — looks up cmd in
+         TERMINAL_COMMANDS, pushes input + output
+         lines, or clears on "clear".
+       scrollBottom() — auto-scrolls output div.
+    ───────────────────────────────────────── */
+    (function initTerminal() {
+      const outputEl = document.getElementById('terminal-output');
+      const inputEl  = document.getElementById('terminal-input');
+      const terminal = document.getElementById('terminal');
+
+      let terminalLines = [
+        { type: 'output', text: 'Welcome to AM Terminal v2.4.0\nType "help" to see available commands.' },
+      ];
+
+      function escapeHTML(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      function renderLines() {
+        outputEl.innerHTML = terminalLines.map(line => {
+          const cls = line.type === 'input' ? 't-line-input' : 't-line-output';
+          return `<div class="${cls}">${escapeHTML(line.text)}</div>`;
+        }).join('');
+        scrollBottom();
+      }
+
+      function scrollBottom() {
+        outputEl.scrollTop = outputEl.scrollHeight;
+      }
+
+      function handleCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+
+        // Push the user's input line
+        terminalLines.push({ type: 'input', text: '$ ' + raw });
+
+        if (cmd === 'clear') {
+          terminalLines = [];
+        } else {
+          const handler = TERMINAL_COMMANDS[cmd];
+          const output  = handler
+            ? handler()
+            : `command not found: ${cmd}\nType "help" for available commands.`;
+          if (output) terminalLines.push({ type: 'output', text: output });
+        }
+
+        renderLines();
+      }
+
+      // Listen for Enter key on the input field
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const val = inputEl.value;
+        inputEl.value = '';
+        handleCommand(val);
+      });
+
+      // Focus/blur toggles .focused on terminal for glow effect
+      inputEl.addEventListener('focus', () => terminal.classList.add('focused'));
+      inputEl.addEventListener('blur',  () => terminal.classList.remove('focused'));
+
+      // Click anywhere on terminal to focus input
+      terminal.addEventListener('click', () => inputEl.focus());
+
+      // Initial render
+      renderLines();
+    })();
+
+    /* ─────────────────────────────────────────
+       RENDER TIMELINE
+       Builds HTML for each TIMELINE_DATA item.
+       tl-item has class "tl-item" and is
+       observed by an IntersectionObserver.
+       When visible, adds "revealed" class
+       which triggers the CSS slide-in transition.
+       transition-delay is staggered by index
+       via inline style for cascade effect.
+    ───────────────────────────────────────── */
+    (function renderTimeline() {
+      const container = document.getElementById('timeline');
+
+      TIMELINE_DATA.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'tl-item';
+        div.style.transitionDelay = (i * 0.1) + 's';
+        div.innerHTML = `
+          <span class="tl-year">${item.year}</span>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div>
+            <div class="tl-heading">${item.title}</div>
+            <div class="tl-desc">${item.desc}</div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      // Observer for timeline items
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.tl-item').forEach(el => obs.observe(el));
+    })();
+
+    /* ─────────────────────────────────────────
+       RENDER SKILL BARS
+       Builds each skill row HTML.
+       skill-fill starts at width:0%.
+       When the .skills-bars container enters
+       the viewport (IntersectionObserver),
+       each fill's width is set to the target
+       level%, triggering the CSS transition.
+       Staggered with setTimeout per index.
+    ───────────────────────────────────────── */
+    (function renderSkillBars() {
+      const container = document.getElementById('skills-bars');
+
+      SKILLS_DATA.forEach(skill => {
+        const row = document.createElement('div');
+        row.className = 'skill-row';
+        row.innerHTML = `
+          <div class="skill-header">
+            <span class="skill-name">${skill.name}</span>
+            <span class="skill-pct">${skill.level}%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-fill" data-level="${skill.level}"></div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      // Animate bars when container is visible
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          obs.disconnect();
+
+          // Stagger each bar fill by 100ms
+          document.querySelectorAll('.skill-fill').forEach((fill, i) => {
+            setTimeout(() => {
+              fill.style.width = fill.dataset.level + '%';
+            }, i * 100);
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      obs.observe(container);
+    })();
+
+    /* ─────────────────────────────────────────
+       RENDER TECH STACK CARDS
+       Each card has class "tech-card" and
+       transition-delay set by index for
+       a staggered cascade reveal.
+       On hover, border-color and tech-name
+       color change to the card's accent color.
+    ───────────────────────────────────────── */
+    (function renderTechCards() {
+      const grid = document.getElementById('tech-grid');
+
+      TECH_DATA.forEach((tech, i) => {
+        const card = document.createElement('div');
+        card.className = 'tech-card';
+        card.style.transitionDelay = (i * 0.07) + 's';
+        card.innerHTML = `
+          <div class="tech-icon" aria-hidden="true">${tech.icon}</div>
+          <div class="tech-name">${tech.name}</div>
+        `;
+
+        // Hover effect — change border and name color
+        card.addEventListener('mouseenter', () => {
+          card.style.borderColor = tech.color + '55';
+          card.style.boxShadow   = `0 0 22px ${tech.color}1a`;
+          card.querySelector('.tech-name').style.color = tech.color;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.borderColor = '';
+          card.style.boxShadow   = '';
+          card.querySelector('.tech-name').style.color = '';
+        });
+
+        grid.appendChild(card);
+      });
+
+      // Reveal cards on scroll
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          obs.disconnect();
+          document.querySelectorAll('.tech-card').forEach(card => {
+            card.classList.add('revealed');
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      obs.observe(grid);
+    })();
+
+    /* ─────────────────────────────────────────
+       RENDER PROJECT CARDS
+       Each card is built from PROJECTS_DATA.
+       Border, tag bg, and glow all use
+       the project's unique `color` property.
+       Hover state is toggled via
+       mouseenter / mouseleave listeners
+       that directly update inline styles —
+       equivalent to React's conditional style.
+    ───────────────────────────────────────── */
+    (function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+
+      PROJECTS_DATA.forEach((project, i) => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.style.transitionDelay = (i * 0.1) + 's';
+
+        // Build tech pill HTML
+        const pills = project.tech.map(t =>
+          `<span class="tag-pill">${t}</span>`
+        ).join('');
+
+        card.innerHTML = `
+          <div class="project-top">
+            <span class="project-tag" style="color:${project.color};background:${project.color}15">
+              ${project.tag.toUpperCase()}
+            </span>
+            <span class="project-year">${project.year}</span>
+          </div>
+          <h3 class="project-title">${project.title}</h3>
+          <p class="project-desc">${project.desc}</p>
+          <div class="project-tags">${pills}</div>
+          <div class="project-footer">~${project.lines} lines of code</div>
+        `;
+
+        // Hover: neon border + lift
+        card.addEventListener('mouseenter', () => {
+          card.style.borderColor = project.color + '44';
+          card.style.boxShadow   = `0 0 32px ${project.color}18`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.borderColor = '';
+          card.style.boxShadow   = '';
+        });
+
+        grid.appendChild(card);
+      });
+
+      // Reveal on scroll
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.project-card').forEach(el => obs.observe(el));
+    })();
+
+    /* ─────────────────────────────────────────
+       CONTACT FORM
+       handleFormSubmit() — reads values from
+         f-name, f-email, f-message inputs.
+       Validates that all three are non-empty.
+       Shows "Sending..." state on button.
+       After 1.5s simulated delay, hides the
+       form and shows the success-box div.
+    ───────────────────────────────────────── */
+    function handleFormSubmit() {
+      const name    = document.getElementById('f-name').value.trim();
+      const email   = document.getElementById('f-email').value.trim();
+      const message = document.getElementById('f-message').value.trim();
+      const btn     = document.getElementById('form-btn');
+
+      if (!name || !email || !message) {
+        // Shake the empty fields visually
+        [
+          ['f-name', name],
+          ['f-email', email],
+          ['f-message', message],
+        ].forEach(([id, val]) => {
+          if (!val) {
+            const el = document.getElementById(id);
+            el.style.borderColor = '#FF6B6B66';
+            el.style.animation = 'none';
+            setTimeout(() => el.style.borderColor = '', 1200);
+          }
+        });
+        return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = 'Sending...';
+
+      setTimeout(() => {
+        document.getElementById('contact-form-wrap').style.display = 'none';
+        document.getElementById('success-box').classList.add('show');
+      }, 1500);
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER — dynamic year
+       Sets the copyright year automatically
+       so it never goes out of date.
+    ───────────────────────────────────────── */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
